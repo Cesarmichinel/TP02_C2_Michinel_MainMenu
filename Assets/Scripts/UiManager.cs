@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class UiManager : MonoBehaviour
 {
+    // Suggestion: linea de codigo muerto comentada.
+    // Borrala, el historial de Git ya guarda la version anterior.
     //[SerializeField] private TMP_Text profileName;   
 
     [SerializeField] private GameObject mainMenuCanvas;
@@ -40,6 +42,8 @@ public class UiManager : MonoBehaviour
         panelPause.SetActive(false);
 
 
+        // Warning: los once listeners se agregan en Start y nunca se sacan.
+        // Registralos en OnEnable y hace RemoveListener en OnDisable. Los lambdas de las lineas 45, 48, 54 y 55 hay que guardarlos en un campo para poder desuscribirlos.
         btnPlay.onClick.AddListener(PlayGame);
 
         btnSettingsPanel.onClick.AddListener(() => OpenSettings(mainMenu));
